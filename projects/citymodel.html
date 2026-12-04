@@ -112,7 +112,7 @@
         <div class="body prose">
           <h2>About</h2>
           <p>City Model turns any area of the map into a multicolor 3D printable model, sized for FDM printing with a 0.4 mm nozzle. It builds terrain, water, parks, roads, buildings, and trees from Overture Maps and public elevation data, and exports a Bambu Studio project with one filament per color.</p>
-          <p>Where a public LiDAR survey covers the area, buildings can be measured from it, or the whole model can be built from the survey alone as one solid. The app reads surveys from more than 50 sources in North America, Europe, South America, and Japan. Models can be rectangles, circles, or hexagons, can include GPX routes and racetrack laps in their own color, and can be colored by height or with one of sixteen themes. Models larger than the print bed are split into plates. An editor in the 3D view changes buildings, roads, and land cover, and adds text and pins.</p>
+          <p>Where a public LiDAR survey covers the area, buildings can be measured from it, or the whole model can be built from the survey alone as one solid. The app reads surveys from more than 50 sources in North America, Europe, South America, and Japan. Models can be rectangles, circles, or hexagons, can include GPX routes and racetrack laps in their own color, and can be colored by height or with one of twenty themes. Models larger than the print bed are split into plates. An editor in the 3D view changes buildings, roads, and land cover, and adds text and pins.</p>
           <h2>Background</h2>
           <p>City Model is the web version of my 3D Map Creator Blender add-on, with the same generation rules ported to TypeScript, so there is nothing to install. The add-on is written in Python, with a separate Python environment that downloads Overture Maps data and reads LiDAR with laspy, pyproj, and shapely. It came out of the <a href="../#maps">Jarvizar miniature maps</a> I design by hand.</p>
           <h2>How It Works</h2>
@@ -132,8 +132,8 @@
           <li>Installable as a web app.</li>
           </ul>
           <h2>Accounts &amp; Tiers</h2>
-          <p>Every tool works without an account, and the Free tier downloads models up to 256 mm with any change made in the editor. Maker, Pro, and Commercial add routes, text, drawn shapes, multi-plate export, LiDAR outside the free areas, and a license to sell prints, as a one-time purchase with lifetime access. They launch through a <a href="https://makerworld.com/crowdfunding/413-city-model-3d-map-generator">MakerWorld crowdfunding campaign</a> that runs from November 10 to December 10, 2026.</p>
-          <p>The account API is a Cloudflare Worker with a D1 database. It stores only an email address, the sign-in method, and the tier, since models are built in the browser and never reach a server. Sign-in is a code sent by email or Google, with no passwords, and backers redeem the code from their pledge once to have their tier in every browser. A separate admin page behind Cloudflare Access handles accounts, the backer list, and redeem codes, and shows error reports and how many models are generated and downloaded.</p>
+          <p>Every tool works without an account, and the Free tier downloads models up to 256 mm with any change made in the editor. Maker, Pro, and Commercial add routes, text, drawn shapes, multi-plate export, LiDAR outside the free areas, and a license to sell prints, as a one-time purchase with lifetime access. They launch through a <a href="https://makerworld.com/crowdfunding/413-city-model-3d-map-generator">MakerWorld crowdfunding campaign</a> that runs from November 10 to December 10, 2026. As of December 4, it has more than $33,000 pledged by over 390 backers.</p>
+          <p>The account API is a Cloudflare Worker with a D1 database. It stores only an email address, the sign-in method, and the tier, since models are built in the browser and never reach a server. Sign-in is a code sent by email or Google, with no passwords, and backers redeem the code from their pledge once to have their tier in every browser. A separate admin page behind Cloudflare Access handles accounts, the backer list, and redeem codes, and shows error reports and how many models are generated and downloaded. Since the counts started on October 30, 2026, more than 42,000 models have been generated and more than 6,000 downloaded.</p>
         </div>
       </section>
       <aside>
@@ -145,7 +145,8 @@
           <div><dt>Output</dt><dd>Bambu Studio project, 3MF, STL, glTF</dd></div>
           <div><dt>Data</dt><dd>Overture Maps, OpenStreetMap, public elevation and LiDAR</dd></div>
           <div><dt>Tiers</dt><dd>Free, Maker, Pro, and Commercial</dd></div>
-          <div><dt>Campaign</dt><dd><a href="https://makerworld.com/crowdfunding/413-city-model-3d-map-generator">MakerWorld</a>, Nov.&nbsp;10 - Dec.&nbsp;10, 2026</dd></div>
+          <div><dt>Usage</dt><dd>42,000+ models generated and 6,000+ downloaded since Oct.&nbsp;30, 2026</dd></div>
+          <div><dt>Campaign</dt><dd><a href="https://makerworld.com/crowdfunding/413-city-model-3d-map-generator">MakerWorld</a>, Nov.&nbsp;10 - Dec.&nbsp;10, 2026, with $33,000+ pledged by 390+ backers</dd></div>
           <div><dt>Website</dt><dd><a href="https://citymodel.jarvisar.com/">citymodel.app</a></dd></div>
           <div><dt>Source</dt><dd>Private repository</dd></div>
           </dl>
