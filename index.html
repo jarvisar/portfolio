@@ -284,7 +284,7 @@
             <p class="lead">I'm a software developer in Cincinnati. At London Computer Systems I work on Net Dial Tone, a VoIP phone platform, across the Angular front end, the Node.js and C# .NET services, and the Asterisk call flows underneath them.</p>
             <p>Before that I built ERP and CRM integrations at Martin &amp; Associates during my co-op years at the University of Cincinnati, where I earned a B.S. in Computer Science in 2023.</p>
             <p>Outside of work I run <a href="projects/citymodel.html">City Model</a>, a web app with free and paid tiers that turns any area of the map into a multicolor 3D printable model. It grew out of the miniature maps I design as <a href="#maps">Jarvizar</a>. I also make <a href="projects/svgmap.html">SVGmap</a>, for laser engraving and pen plotters. Both apps build their maps in the browser from OpenStreetMap, Overture Maps, and elevation data, and City Model also reads LiDAR from USGS, NOAA, and other public surveys.</p>
-            <p>Other projects include Three.js games such as <a href="projects/citydriver.html">Citydriver 2</a> and <a href="projects/coastline.html">Coastline</a>.</p>
+            <p>Other projects include Three.js games such as <a href="projects/citydriver.html">City Driver 2</a> and <a href="projects/coastline.html">Coastline</a>.</p>
           </div>
         </section>
 
@@ -305,8 +305,8 @@
                 <p class="org">London Computer Systems, Mason, OH</p>
                 <ul>
                   <li>Develop and maintain Net Dial Tone (NDT), a hosted VoIP phone platform that integrates with Rent Manager, built with Asterisk, OpenSIPS, Node.js/TypeScript, C# .NET, Angular, MySQL, and Kubernetes.</li>
-                  <li>Created and own the interactive call flow visualizer that customers and support staff use to review call flows before saving them and to trace misrouted calls.</li>
-                  <li>Built server-side call delivery for NDT's Android and iOS apps, ringing all of a user's devices, stopping ringing on the other devices when one answers, keeping call state in sync, and handling weak connections.</li>
+                  <li>Created and own NDT's call flow visualizer, which turns call flows into interactive diagrams laid out with elkjs. Customers and support staff use it to check call routing before saving and to trace misrouted calls.</li>
+                  <li>Built server-side call delivery for NDT's Android and iOS apps, keeping ringing and call state in sync across a user's devices and handling weak connections.</li>
                   <li>Designed and developed a configurable state machine for building complex Asterisk ARI call flows and dialplans.</li>
                   <li>Added backend API endpoints and business logic, real-time WebSocket messaging, and integration and unit tests.</li>
                 </ul>
@@ -328,8 +328,8 @@
                   <li>Integrated LiDAR from more than 50 public sources, including USGS 3DEP, NOAA, NRCan, and IGN, decoding EPT, COPC, Esri I3S, and LAZ point clouds in Web Workers to measure buildings or build the whole model from the scan, and reported coverage gaps and errors to the publishers.</li>
                   <li>Loaded Overture's GeoParquet data directly from S3 with HTTP range requests, downloading only the row groups that cover the area, and projected every layer from WGS84 into a shared local east-north-up frame.</li>
                   <li>Built <a href="projects/svgmap.html">SVGmap</a>, which turns OpenStreetMap vector tiles into SVG maps for laser engravers, pen plotters, and print.</li>
-                  <li>Design and publish 3D printable <a href="#maps">miniature maps</a> and other models with more than 32,000 followers and 220,000 downloads, mostly on MakerWorld. Featured creator on Thingiverse and MakerWorld.</li>
-                  <li>Developed accounts and paid tiers on Cloudflare Workers and D1 with email and Google sign-in, backer redeem codes, and an admin dashboard. The <a href="https://makerworld.com/crowdfunding/413-city-model-3d-map-generator">crowdfunding campaign</a> for the paid tiers has more than $33,000 pledged by over 390 backers.</li>
+                  <li>Design and publish 3D printable <a href="#maps">miniature maps</a> and other models with more than 32,000 followers and 220,000 downloads, mostly on MakerWorld. Featured creator on MakerWorld, Thingiverse, and Cults3D.</li>
+                  <li>Developed accounts and paid tiers on Cloudflare Workers and D1 with email and Google sign-in, backer redeem codes, and an admin dashboard. The <a href="https://makerworld.com/crowdfunding/413-city-model-3d-map-generator">crowdfunding campaign</a> for the paid tiers was featured on MakerWorld's homepage and has more than $33,000 pledged by over 390 backers.</li>
                 </ul>
                 <ul class="labels" aria-label="Technologies">
                   <li class="label">TypeScript</li><li class="label">React</li><li class="label">Three.js</li><li class="label">MapLibre&nbsp;GL</li><li class="label">Web Workers</li><li class="label">LiDAR</li><li class="label">GeoParquet</li><li class="label">Cloudflare&nbsp;Workers</li><li class="label">D1</li><li class="label">Blender</li><li class="label">QGIS</li>
@@ -429,7 +429,7 @@
             <article class="thumb">
               <a class="shot" href="projects/citydriver.html" tabindex="-1" aria-hidden="true"><img src="assets/img/thumbs/citydriver.webp" width="640" height="360" alt="" loading="lazy"></a>
               <div class="caption">
-                <div class="title"><h3><img src="assets/img/icons/citydriver.png" width="20" height="20" alt=""><a href="projects/citydriver.html">Citydriver 2</a></h3><span class="when">2025 - 2026</span></div>
+                <div class="title"><h3><img src="assets/img/icons/citydriver.png" width="20" height="20" alt=""><a href="projects/citydriver.html">City Driver 2</a></h3><span class="when">2025 - 2026</span></div>
                 <p>Taxi game in a procedurally generated island city, with traffic, pedestrians, weather, and a fare system.</p>
                 <p class="tech">JavaScript, Three.js, WebXR, Electron</p>
                 <p class="links"><a class="btn btn-small btn-primary" href="https://citydriver.jarvisar.com/">Play</a><a href="projects/citydriver.html">Details</a></p>
@@ -594,7 +594,7 @@
             <p>Modeling each map by hand takes a long time, so I automated it:</p>
             <ol class="steps">
               <li><b>Jarvizar Models</b><span class="when">Since 2023</span><span>Each map modeled by hand in QGIS, Blender, and SolidWorks</span></li>
-              <li><b>Blender Add-ons</b><span class="when">Early 2026</span><span>3D Map Creator and laserSVG automate the modeling</span></li>
+              <li><b>Blender Add-ons</b><span class="when">2024 - 2025</span><span>3D Map Creator and laserSVG automate the modeling</span></li>
               <li><b><a href="projects/citymodel.html">City Model</a> and <a href="projects/svgmap.html">SVGmap</a></b><span class="when">Since Fall 2026</span><span>The add-ons rebuilt as web apps, with nothing to install</span></li>
             </ol>
           </div>
