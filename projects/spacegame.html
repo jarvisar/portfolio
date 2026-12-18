@@ -5,7 +5,7 @@
   <meta name="robots" content="noindex">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Space Game | Adam Jarvis</title>
-  <meta name="description" content="A space exploration game with procedural planets and 24,000 star systems.">
+  <meta name="description" content="A browser game with 24,000 star systems and procedurally generated planets.">
   <link rel="canonical" href="https://portfolio.jarvisar.com/projects/spacegame.html">
   <link rel="icon" type="image/svg+xml" href="../assets/img/site/favicon.svg">
   <link rel="icon" type="image/png" sizes="192x192" href="../assets/img/site/favicon.png">
@@ -15,7 +15,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Adam Jarvis">
   <meta property="og:title" content="Space Game | Adam Jarvis">
-  <meta property="og:description" content="A space exploration game with procedural planets and 24,000 star systems.">
+  <meta property="og:description" content="A browser game with 24,000 star systems and procedurally generated planets.">
   <meta property="og:url" content="https://portfolio.jarvisar.com/projects/spacegame.html">
   <meta property="og:image" content="https://portfolio.jarvisar.com/assets/img/site/og-image.jpg">
   <meta name="twitter:card" content="summary_large_image">
@@ -85,10 +85,10 @@
         <a class="viewer-main" href="../assets/img/portfolio/spacegame-landing.webp" style="aspect-ratio: 16 / 9; --r: 1.7778">
           <img src="../assets/img/portfolio/spacegame-landing.webp" width="1600" height="900" alt="Pink low poly planet with a landed ship, crystals, and creatures near the shore">
         </a>
-        <p class="viewer-caption">After the crash landing on a lush planet.</p>
+        <p class="viewer-caption">A crash landing on a lush planet.</p>
         <ul class="strip" aria-label="Screenshots">
-          <li><button type="button" data-full="../assets/img/portfolio/spacegame-landing.webp" data-caption="After the crash landing on a lush planet." aria-current="true"><img src="../assets/img/strip/spacegame-landing.webp" width="240" height="180" alt="Pink low poly planet with a landed ship, crystals, and creatures near the shore" loading="lazy"></button></li>
-          <li><button type="button" data-full="../assets/img/portfolio/spacegame-title.webp" data-caption="The title screen. Each galaxy seed makes a different galaxy."><img src="../assets/img/strip/spacegame-title.webp" width="240" height="180" alt="Space Game title screen with a ringed planet" loading="lazy"></button></li>
+          <li><button type="button" data-full="../assets/img/portfolio/spacegame-landing.webp" data-caption="A crash landing on a lush planet." aria-current="true"><img src="../assets/img/strip/spacegame-landing.webp" width="240" height="180" alt="Pink low poly planet with a landed ship, crystals, and creatures near the shore" loading="lazy"></button></li>
+          <li><button type="button" data-full="../assets/img/portfolio/spacegame-title.webp" data-caption="The title screen. Each seed generates a different galaxy."><img src="../assets/img/strip/spacegame-title.webp" width="240" height="180" alt="Space Game title screen with a ringed planet" loading="lazy"></button></li>
         </ul>
       </div>
     </section>
@@ -97,23 +97,23 @@
       <section class="box">
         <div class="body prose">
           <h2>About</h2>
-          <p>A procedural space exploration game for the browser, built with Three.js. Land on low poly planets, fly between them without loading screens, and follow a signal across a galaxy of 24,000 star systems toward its core.</p>
-          <h2>Details</h2>
+          <p>In Space Game, players follow a signal toward the center of a galaxy with 24,000 star systems. They can fly from one planet to another and land on the surface without a loading screen.</p>
+          <p>The game has ten types of planets, each with its own terrain, colors, weather, and hazards. Players can scan and mine resources, craft items, upgrade equipment, keep a journal, and plot routes on the galaxy map.</p>
+          <h2>How It Works</h2>
           <ul>
-          <li>Planets are full-size spheres streamed in as a quadtree of terrain chunks generated in web workers, streaming in detail from orbit down to the ground.</li>
-          <li>Ten planet types, each with its own palettes, terrain features, weather, and hazards, plus procedural plants, rocks, crystals, and creatures.</li>
-          <li>Atmospheres, oceans, lava seas, and ice sheets are rendered in one full-screen pass using the depth buffer.</li>
-          <li>Mining, scanning, crafting, upgrades, a journal, and a galaxy map with route planning.</li>
-          <li>All music and sound effects are synthesized in the browser with Web Audio.</li>
-          <li>Installable, works offline after the first load, and plays on phones and tablets with on-screen controls.</li>
+            <li>Web Workers generate terrain in sections. Each planet is a sphere, and a quadtree divides the terrain into smaller, more detailed sections as the ship descends.</li>
+            <li>The game generates plants, rocks, crystals, and creatures for each planet.</li>
+            <li>A single full-screen rendering pass uses the depth buffer to draw atmospheres, oceans, lava seas, and ice sheets.</li>
+            <li>Web Audio synthesizes the music and sound effects in the browser.</li>
           </ul>
+          <p>Players can install the game and play offline after the first visit. On phones and tablets, the game uses on-screen controls.</p>
         </div>
       </section>
       <aside>
         <section class="box">
           <h2 class="bar">Information</h2>
           <dl class="info">
-          <div><dt>Years</dt><dd>2026</dd></div>
+          <div><dt>Year</dt><dd>2026</dd></div>
           <div><dt>Category</dt><dd>Three.js game</dd></div>
           <div><dt>Status</dt><dd>Beta</dd></div>
           <div><dt>Platforms</dt><dd>Browser, phones and tablets</dd></div>
@@ -142,7 +142,7 @@
 
   <footer class="footer">
     <p><a href="../">Adam Jarvis</a>, Cincinnati, Ohio</p>
-    <p>All of my web apps and games are listed on <a href="https://jarvisar.com/">jarvisar.com</a>.</p>
+    <p><a href="https://jarvisar.com/">All apps and games</a></p>
   </footer>
 </body>
 </html>

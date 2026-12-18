@@ -5,7 +5,7 @@
   <meta name="robots" content="noindex">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>JarLang | Adam Jarvis</title>
-  <meta name="description" content="A small programming language with an interpreter, x86-64 code generation, and a browser playground.">
+  <meta name="description" content="JarLang is a programming language with an interpreter, an x86-64 code generator, and a browser playground.">
   <link rel="canonical" href="https://portfolio.jarvisar.com/projects/jarlang.html">
   <link rel="icon" type="image/svg+xml" href="../assets/img/site/favicon.svg">
   <link rel="icon" type="image/png" sizes="192x192" href="../assets/img/site/favicon.png">
@@ -15,7 +15,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Adam Jarvis">
   <meta property="og:title" content="JarLang | Adam Jarvis">
-  <meta property="og:description" content="A small programming language with an interpreter, x86-64 code generation, and a browser playground.">
+  <meta property="og:description" content="JarLang is a programming language with an interpreter, an x86-64 code generator, and a browser playground.">
   <meta property="og:url" content="https://portfolio.jarvisar.com/projects/jarlang.html">
   <meta property="og:image" content="https://portfolio.jarvisar.com/assets/img/site/og-image.jpg">
   <meta name="twitter:card" content="summary_large_image">
@@ -85,9 +85,9 @@
         <a class="viewer-main" href="../assets/img/portfolio/interpreter-playground.jpg" style="aspect-ratio: 16 / 9; --r: 1.7778">
           <img src="../assets/img/portfolio/interpreter-playground.jpg" width="1600" height="900" alt="JarLang Playground running the hello example">
         </a>
-        <p class="viewer-caption">The JarLang Playground running the hello example.</p>
+        <p class="viewer-caption">The hello example in the JarLang Playground.</p>
         <ul class="strip" aria-label="Screenshots">
-          <li><button type="button" data-full="../assets/img/portfolio/interpreter-playground.jpg" data-caption="The JarLang Playground running the hello example." aria-current="true"><img src="../assets/img/strip/interpreter-playground.webp" width="240" height="180" alt="JarLang Playground running the hello example" loading="lazy"></button></li>
+          <li><button type="button" data-full="../assets/img/portfolio/interpreter-playground.jpg" data-caption="The hello example in the JarLang Playground." aria-current="true"><img src="../assets/img/strip/interpreter-playground.webp" width="240" height="180" alt="JarLang Playground running the hello example" loading="lazy"></button></li>
           <li><button type="button" data-full="../assets/img/portfolio/interpreter-asm.jpg" data-caption="The x86-64 assembly generated for the same program."><img src="../assets/img/strip/interpreter-asm.webp" width="240" height="180" alt="Generated x86-64 assembly for the hello example" loading="lazy"></button></li>
           <li><button type="button" data-full="../assets/img/portfolio/interpreter-ast.jpg" data-caption="The abstract syntax tree."><img src="../assets/img/strip/interpreter-ast.webp" width="240" height="180" alt="Abstract syntax tree for the hello example" loading="lazy"></button></li>
           <li><button type="button" data-full="../assets/img/portfolio/interpreter-dark.jpg" data-caption="A benchmark example in the dark theme."><img src="../assets/img/strip/interpreter-dark.webp" width="240" height="180" alt="Benchmark example in the dark theme" loading="lazy"></button></li>
@@ -99,9 +99,9 @@
       <section class="box">
         <div class="body prose">
           <h2>About</h2>
-          <p>JarLang is a small programming language with a lexer, parser, and semantic analyzer that build abstract syntax trees from source code. The interpreter walks the tree to run the program, and a code generator also produces and runs x86-64 assembly.</p>
-          <p>It has variables, arithmetic, functions, if statements, loops, logical and comparison operators, string formatting, and error handling. The JarLang Playground runs it in the browser and shows the output, AST, tokens, and generated assembly side by side.</p>
-          <p>The first version was written in 2023 and has been extended since.</p>
+          <p>I wrote JarLang in Python. The language supports variables, arithmetic, functions, conditionals, loops, logical and comparison operators, string formatting, and error handling.</p>
+          <p>The lexer splits source code into tokens. The parser builds an abstract syntax tree, which the semantic analyzer checks for errors. The interpreter runs the program by walking the tree. A separate code generator produces x86-64 assembly that JarLang can also run.</p>
+          <p>The JarLang Playground runs programs in a browser and shows the output, tokens, syntax tree, and generated assembly side by side.</p>
         </div>
       </section>
       <aside>
@@ -136,7 +136,7 @@
 
   <footer class="footer">
     <p><a href="../">Adam Jarvis</a>, Cincinnati, Ohio</p>
-    <p>All of my web apps and games are listed on <a href="https://jarvisar.com/">jarvisar.com</a>.</p>
+    <p><a href="https://jarvisar.com/">All apps and games</a></p>
   </footer>
 </body>
 </html>

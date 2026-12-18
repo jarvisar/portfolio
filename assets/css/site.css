@@ -463,10 +463,6 @@ p {
   text-decoration: underline;
 }
 
-.cover-caption .short {
-  display: none;
-}
-
 /* The picture shows until map.js has drawn the map, and without JavaScript */
 .map-canvas {
   position: absolute;
@@ -554,10 +550,12 @@ p {
   position: absolute;
   top: 8px;
   right: 8px;
+  max-width: calc(100% - 50px);
   gap: 6px;
 }
 
 .map-tour.map-btn {
+  flex: none;
   border: 1px solid var(--btn-border);
   border-radius: 4px;
   box-shadow:
@@ -612,6 +610,7 @@ p {
 }
 
 .map-select {
+  min-width: 0;
   max-width: 160px;
   height: 26px;
   padding: 0 24px 0 9px;
@@ -747,6 +746,7 @@ p {
   font-size: 14px;
   font-weight: bold;
   color: var(--text-2);
+  text-wrap: balance;
 }
 
 .vcard .place {
@@ -1812,7 +1812,8 @@ a.row:hover .name {
 }
 
 .viewer-main {
-  display: block;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
   width: min(100%, calc(70vh * var(--r, 1.7778)));
   margin: 0 auto;
   overflow: hidden;
@@ -2064,10 +2065,6 @@ a.row:hover .name {
   .cover-caption .long,
   .map-ready .map-title {
     display: none;
-  }
-
-  .cover-caption .short {
-    display: inline;
   }
 
   .sidebar {
@@ -2324,21 +2321,19 @@ a.row:hover .name {
     display: none;
   }
 
-  .map-select {
-    max-width: 124px;
-  }
-
-  .seg {
-    display: flex;
-  }
-
-  .seg button {
-    flex: 1;
-    padding: 0 6px;
+  .map-select,
+  .map-select:hover {
+    padding: 0 17px 0 5px;
+    background-position: right 5px center, center;
+    font-size: 11px;
   }
 
   .seg button {
-    line-height: 1.2;
-    white-space: normal;
+    padding: 0 3px;
+    font-size: 11px;
+  }
+
+  .seg button span {
+    margin-left: 2px;
   }
 }

@@ -88,9 +88,9 @@
         <p class="viewer-caption">A search for the TRAPPIST-1 system.</p>
         <ul class="strip" aria-label="Screenshots">
           <li><button type="button" data-full="../assets/img/school/exoplanet-search.webp" data-caption="A search for the TRAPPIST-1 system." aria-current="true"><img src="../assets/img/strip/exoplanet-search.webp" width="240" height="180" alt="Search results for the TRAPPIST-1 system in a table" loading="lazy"></button></li>
-          <li><button type="button" data-full="../assets/img/school/exoplanet-annotated.webp" data-caption="The main features, labeled."><img src="../assets/img/strip/exoplanet-annotated.webp" width="240" height="180" alt="Annotated screenshot of the app with its features labeled" loading="lazy"></button></li>
+          <li><button type="button" data-full="../assets/img/school/exoplanet-annotated.webp" data-caption="A guide to the search controls."><img src="../assets/img/strip/exoplanet-annotated.webp" width="240" height="180" alt="Annotated screenshot of the app with its features labeled" loading="lazy"></button></li>
           <li><button type="button" data-full="../assets/img/school/exoplanet-poster.webp" data-caption="The senior design poster."><img src="../assets/img/strip/exoplanet-poster.webp" width="240" height="180" alt="Senior design poster for the NASA Exoplanet Archive Search" loading="lazy"></button></li>
-          <li><button type="button" data-full="../assets/img/school/exoplanet-diagram.webp" data-caption="Design diagram of a search, from input to cached results."><img src="../assets/img/strip/exoplanet-diagram.webp" width="240" height="180" alt="Design diagram of the search flow from user input to cached results" loading="lazy"></button></li>
+          <li><button type="button" data-full="../assets/img/school/exoplanet-diagram.webp" data-caption="How the app processes a search and caches the results."><img src="../assets/img/strip/exoplanet-diagram.webp" width="240" height="180" alt="Design diagram of the search flow from user input to cached results" loading="lazy"></button></li>
         </ul>
       </div>
     </section>
@@ -99,15 +99,14 @@
       <section class="box">
         <div class="body prose">
           <h2>About</h2>
-          <p>My senior design capstone at the University of Cincinnati, made with William Leithauser. It's a progressive web app built with Angular that queries NASA's Exoplanet Archive from a set of search fields and shows the results in a sortable, responsive table. It can be installed on most devices like a regular app.</p>
-          <h2>Features</h2>
+          <p>William Leithauser and I built this search tool for our senior design project at the University of Cincinnati. It queries NASA's Exoplanet Archive and displays the results in a sortable table. We used Angular to build a progressive web app that can be installed on most devices.</p>
+          <h2>Search &amp; Results</h2>
           <ul>
-          <li>Search by host star, discovery method, year, and facility, with optional ranges for mass, radius, and density, star type, and the number of stars and planets in the system.</li>
-          <li>Expand a row for planet type, orbit details, and the planet's position in the sky. Terms in the expanded row link to searches for similar planets.</li>
-          <li>Configure columns, revisit previous searches, copy search parameters, and export results as CSV.</li>
-          <li>Results are cached, since large searches can take up to 15 seconds the first time.</li>
-          <li>Requests go through my <a href="cors-proxy.html">CORS Proxy</a>.</li>
+            <li>Search by host star, star type, discovery method, year, or facility. Narrow the results by mass, radius, density, or the number of stars and planets in a system.</li>
+            <li>Expand a row to see the planet's type, orbit, and position in the sky. Select a property to find similar planets.</li>
+            <li>Choose which columns to display, revisit earlier searches, copy search parameters, or export results as a CSV file.</li>
           </ul>
+          <p>The app sends requests through my <a href="cors-proxy.html">CORS Proxy</a>. A large search can take up to 15 seconds, so the app caches results for repeat searches.</p>
         </div>
       </section>
       <aside>
@@ -144,7 +143,7 @@
 
   <footer class="footer">
     <p><a href="../">Adam Jarvis</a>, Cincinnati, Ohio</p>
-    <p>All of my web apps and games are listed on <a href="https://jarvisar.com/">jarvisar.com</a>.</p>
+    <p><a href="https://jarvisar.com/">All apps and games</a></p>
   </footer>
 </body>
 </html>
