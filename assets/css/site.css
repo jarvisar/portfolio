@@ -232,6 +232,37 @@ p {
   font-weight: normal;
 }
 
+/* Section links on wide screens. The Menu button replaces them on narrow ones. */
+.tb-nav {
+  display: flex;
+  align-self: stretch;
+  margin: 0 auto 0 8px;
+}
+
+.tb-nav a {
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  color: #c3c6cb;
+  font-size: 13px;
+  text-shadow: 0 -1px 0 #000;
+}
+
+.tb-nav a:hover {
+  background: rgb(0 0 0 / 0.2);
+  color: #fff;
+  text-decoration: none;
+}
+
+.tb-nav a:active {
+  background: rgb(0 0 0 / 0.35);
+  box-shadow: inset 0 2px 5px rgb(0 0 0 / 0.5);
+}
+
+.tb-nav a:focus-visible {
+  outline-offset: -3px;
+}
+
 .toolbar-links {
   display: flex;
   align-items: center;
@@ -554,13 +585,23 @@ p {
   gap: 6px;
 }
 
-.map-tour.map-btn {
+.map-play {
+  display: flex;
   flex: none;
   border: 1px solid var(--btn-border);
   border-radius: 4px;
-  box-shadow:
-    inset 0 1px 0 var(--bar-highlight),
-    0 1px 3px rgb(0 0 0 / 0.3);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.3);
+}
+
+.map-play .map-btn {
+  height: 24px;
+  border-top: 0;
+  border-radius: 3px 0 0 3px;
+}
+
+.map-play .map-btn + .map-btn {
+  border-left: 1px solid var(--btn-border);
+  border-radius: 0 3px 3px 0;
 }
 
 .map-tour .pause,
@@ -602,11 +643,15 @@ p {
   line-height: 1.2;
 }
 
+.map-title .region:empty {
+  display: none;
+}
+
+.map-title .region,
 .map-title .coords {
   display: block;
   font-size: 11px;
   font-variant-numeric: tabular-nums;
-  opacity: 0.85;
 }
 
 .map-select {
@@ -671,6 +716,55 @@ p {
   margin-top: -1px;
   border-bottom: 0;
   line-height: 14px;
+}
+
+/* Machine readout, beside the zoom buttons */
+.map-job {
+  position: absolute;
+  top: 8px;
+  left: 44px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
+  width: 148px;
+  padding: 4px 8px 6px;
+  border-radius: 3px;
+  background: rgb(30 31 34 / 0.78);
+  color: #e6e6e6;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  line-height: 14px;
+  pointer-events: none;
+}
+
+.map-job[hidden],
+.map-job .pen[hidden] {
+  display: none;
+}
+
+.map-job .pen {
+  width: 9px;
+  height: 9px;
+  border: 1px solid #e6e6e6;
+  border-radius: 50%;
+}
+
+.map-job .progress {
+  display: block;
+  overflow: hidden;
+  flex: 0 0 100%;
+  height: 3px;
+  border-radius: 2px;
+  background: rgb(255 255 255 / 0.2);
+}
+
+.map-job .progress span {
+  display: block;
+  height: 100%;
+  background: #6aa9ec;
+  transform: scaleX(0);
+  transform-origin: left;
 }
 
 .map-status {
@@ -1980,7 +2074,26 @@ a.row:hover .name {
   }
 
   .vcard .intro {
+    display: grid;
     grid-column: 1 / -1;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 24px;
+    margin-bottom: 14px;
+  }
+
+  .vcard .place {
+    margin-bottom: 0;
+  }
+
+  .vcard .actions {
+    grid-row: 1 / 4;
+    grid-column: 2;
+    align-self: center;
+    margin: 0;
+  }
+
+  .vcard .actions .btn {
+    min-width: 104px;
   }
 
   .facts {
@@ -1988,11 +2101,15 @@ a.row:hover .name {
   }
 
   .elsewhere {
-    margin: 0;
+    margin: 4px 0 0;
   }
 
   .main {
     padding-top: 0;
+  }
+
+  .tb-nav {
+    display: none;
   }
 
   .menu-btn {
@@ -2086,8 +2203,22 @@ a.row:hover .name {
     border-radius: 0;
   }
 
-  .vcard .body {
+  .vcard .body,
+  .vcard .intro {
     display: block;
+  }
+
+  .vcard .intro {
+    margin-bottom: 0;
+  }
+
+  .vcard .place,
+  .vcard .actions {
+    margin-bottom: 14px;
+  }
+
+  .map-job {
+    top: 42px;
   }
 
   .facts {

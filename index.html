@@ -53,6 +53,12 @@
         <img src="assets/img/site/favicon.svg" width="22" height="22" alt="">
         Adam Jarvis
       </a>
+      <nav class="tb-nav" aria-label="Main sections">
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#maps">Maps &amp; Prints</a>
+        <a href="#contact">Contact</a>
+      </nav>
       <nav class="toolbar-links" aria-label="Links">
         <a class="tb-btn tb-icon" href="https://github.com/jarvisar" title="GitHub" aria-label="GitHub">
           <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
@@ -90,7 +96,7 @@
         <img src="assets/img/site/cincinnati-light.webp" width="978" height="298" alt="Map of downtown Cincinnati, Covington, and Newport along the Ohio River">
       </picture>
       <canvas class="map-canvas" tabindex="0" role="application" aria-roledescription="map" aria-label="Map of Cincinnati and the Ohio River" aria-describedby="map-help"></canvas>
-      <p class="visually-hidden" id="map-help">Drag or use the arrow keys to move the map. Double-click, use the plus and minus keys, or hold Ctrl and scroll to zoom. Select Play tour to cycle through cities and styles. Select Pause tour or move the map to stop.</p>
+      <p class="visually-hidden" id="map-help">Drag or use the arrow keys to move the map. Double-click, use the plus and minus keys, or hold Ctrl and scroll to zoom. Select Play tour to cycle through cities and styles, or Next map to skip ahead. Select Pause tour or move the map to stop.</p>
       <span class="map-pen" hidden></span>
       <div class="map-zoom">
         <button type="button" class="map-btn" data-zoom="in" title="Zoom in" aria-label="Zoom in">
@@ -104,67 +110,72 @@
         </button>
       </div>
       <div class="map-picks">
-        <button type="button" class="map-btn map-tour" data-tour title="Play tour" aria-label="Play tour">
-          <svg class="play" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1l7 4-7 4z" fill="currentColor"/></svg>
-          <svg class="pause" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1h2v8H2zM6 1h2v8H6z" fill="currentColor"/></svg>
-        </button>
+        <div class="map-play">
+          <button type="button" class="map-btn map-tour" data-tour title="Play tour" aria-label="Play tour">
+            <svg class="play" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1l7 4-7 4z" fill="currentColor"/></svg>
+            <svg class="pause" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1h2v8H2zM6 1h2v8H6z" fill="currentColor"/></svg>
+          </button>
+          <button type="button" class="map-btn" data-next title="Next map" aria-label="Next map">
+            <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 1l6 4-6 4zM7 1h2v8H7z" fill="currentColor"/></svg>
+          </button>
+        </div>
         <label class="visually-hidden" for="map-city">City</label>
         <select class="map-select" id="map-city">
           <optgroup label="North America">
-            <option value="cincinnati" selected>Cincinnati</option>
-            <option value="chicago">Chicago</option>
-            <option value="pittsburgh">Pittsburgh</option>
-            <option value="manhattan">Lower Manhattan</option>
-            <option value="boston">Boston</option>
-            <option value="philadelphia">Philadelphia</option>
-            <option value="washington">Washington, D.C.</option>
-            <option value="savannah">Savannah</option>
-            <option value="miami">Miami</option>
-            <option value="new-orleans">New Orleans</option>
-            <option value="los-angeles">Los Angeles</option>
-            <option value="san-diego">San Diego</option>
-            <option value="san-francisco">San Francisco</option>
-            <option value="portland">Portland</option>
-            <option value="seattle">Seattle</option>
-            <option value="quebec">Quebec City</option>
-            <option value="montreal">Montreal</option>
-            <option value="ottawa">Ottawa</option>
-            <option value="toronto">Toronto</option>
-            <option value="vancouver">Vancouver</option>
+            <option value="cincinnati" data-region="Ohio, United States" selected>Cincinnati</option>
+            <option value="chicago" data-region="Illinois, United States">Chicago</option>
+            <option value="pittsburgh" data-region="Pennsylvania, United States">Pittsburgh</option>
+            <option value="manhattan" data-region="New York, United States">Lower Manhattan</option>
+            <option value="boston" data-region="Massachusetts, United States">Boston</option>
+            <option value="philadelphia" data-region="Pennsylvania, United States">Philadelphia</option>
+            <option value="washington" data-region="United States">Washington, D.C.</option>
+            <option value="savannah" data-region="Georgia, United States">Savannah</option>
+            <option value="miami" data-region="Florida, United States">Miami</option>
+            <option value="new-orleans" data-region="Louisiana, United States">New Orleans</option>
+            <option value="los-angeles" data-region="California, United States">Los Angeles</option>
+            <option value="san-diego" data-region="California, United States">San Diego</option>
+            <option value="san-francisco" data-region="California, United States">San Francisco</option>
+            <option value="portland" data-region="Oregon, United States">Portland</option>
+            <option value="seattle" data-region="Washington, United States">Seattle</option>
+            <option value="quebec" data-region="Quebec, Canada">Quebec City</option>
+            <option value="montreal" data-region="Quebec, Canada">Montreal</option>
+            <option value="ottawa" data-region="Ontario, Canada">Ottawa</option>
+            <option value="toronto" data-region="Ontario, Canada">Toronto</option>
+            <option value="vancouver" data-region="British Columbia, Canada">Vancouver</option>
           </optgroup>
           <optgroup label="South America">
-            <option value="rio">Rio de Janeiro</option>
-            <option value="brasilia">Brasília</option>
-            <option value="buenos-aires">Buenos Aires</option>
-            <option value="cartagena">Cartagena</option>
+            <option value="rio" data-region="Brazil">Rio de Janeiro</option>
+            <option value="brasilia" data-region="Brazil">Brasília</option>
+            <option value="buenos-aires" data-region="Argentina">Buenos Aires</option>
+            <option value="cartagena" data-region="Colombia">Cartagena</option>
           </optgroup>
           <optgroup label="Europe">
-            <option value="london">London</option>
-            <option value="paris">Paris</option>
-            <option value="amsterdam">Amsterdam</option>
-            <option value="naarden">Naarden</option>
-            <option value="barcelona">Barcelona</option>
+            <option value="london" data-region="England">London</option>
+            <option value="paris" data-region="France">Paris</option>
+            <option value="amsterdam" data-region="Netherlands">Amsterdam</option>
+            <option value="naarden" data-region="Netherlands">Naarden</option>
+            <option value="barcelona" data-region="Spain">Barcelona</option>
             <option value="monaco">Monaco</option>
-            <option value="venice">Venice</option>
-            <option value="istanbul">Istanbul</option>
+            <option value="venice" data-region="Italy">Venice</option>
+            <option value="istanbul" data-region="Turkey">Istanbul</option>
           </optgroup>
           <optgroup label="Asia">
-            <option value="dubai">Dubai Marina</option>
-            <option value="mumbai">Mumbai</option>
-            <option value="bangkok">Bangkok</option>
+            <option value="dubai" data-region="United Arab Emirates">Dubai Marina</option>
+            <option value="mumbai" data-region="India">Mumbai</option>
+            <option value="bangkok" data-region="Thailand">Bangkok</option>
             <option value="singapore">Singapore</option>
-            <option value="hong-kong">Hong Kong</option>
-            <option value="shanghai">Shanghai</option>
-            <option value="tokyo">Tokyo</option>
-            <option value="kyoto">Kyoto</option>
+            <option value="hong-kong" data-region="China">Hong Kong</option>
+            <option value="shanghai" data-region="China">Shanghai</option>
+            <option value="tokyo" data-region="Japan">Tokyo</option>
+            <option value="kyoto" data-region="Japan">Kyoto</option>
           </optgroup>
           <optgroup label="Oceania">
-            <option value="sydney">Sydney</option>
-            <option value="melbourne">Melbourne</option>
-            <option value="brisbane">Brisbane</option>
-            <option value="perth">Perth</option>
-            <option value="auckland">Auckland</option>
-            <option value="wellington">Wellington</option>
+            <option value="sydney" data-region="New South Wales, Australia">Sydney</option>
+            <option value="melbourne" data-region="Victoria, Australia">Melbourne</option>
+            <option value="brisbane" data-region="Queensland, Australia">Brisbane</option>
+            <option value="perth" data-region="Western Australia">Perth</option>
+            <option value="auckland" data-region="New Zealand">Auckland</option>
+            <option value="wellington" data-region="New Zealand">Wellington</option>
           </optgroup>
         </select>
         <label class="visually-hidden" for="map-style">Style</label>
@@ -195,10 +206,11 @@
           </optgroup>
         </select>
       </div>
-      <div class="map-title" aria-hidden="true"><span class="name"></span><span class="coords"></span></div>
+      <div class="map-title" aria-hidden="true"><span class="name"></span><span class="region"></span><span class="coords"></span></div>
+      <div class="map-job" aria-hidden="true" hidden><span class="pen"></span><span class="text"></span><span class="progress"><span></span></span></div>
       <div class="map-scale" aria-hidden="true"><span class="metric"></span><span class="imperial"></span></div>
       <p class="map-status" role="status" hidden></p>
-      <p class="cover-caption"><span class="long">Map drawn by <a href="https://github.com/jarvisar/portfolio/blob/main/assets/js/map.js">map.js</a>. </span>Styles from <a href="projects/svgmap.html">SVGmap</a> and <a href="projects/citymodel.html">City Model</a>. <span class="long">Map data </span>&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a></p>
+      <p class="cover-caption"><span class="long">Map drawn by <a href="https://github.com/jarvisar/portfolio/blob/main/assets/js/map.js">map.js</a>. </span><span class="map-credit">Styles from <a href="projects/svgmap.html">SVGmap</a> and <a href="projects/citymodel.html">City Model</a></span>. <span class="long">Map data </span>&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a></p>
     </section>
 
     <div class="layout">
@@ -225,7 +237,7 @@
             </div>
             <dl class="facts">
               <div><dt>Current work</dt><dd>Net Dial Tone (VoIP)</dd></div>
-              <div><dt>Projects</dt><dd>City Model and SVGmap</dd></div>
+              <div><dt>Projects</dt><dd><a href="projects/citymodel.html">City Model</a> and <a href="projects/svgmap.html">SVGmap</a></dd></div>
               <div><dt>Co-op</dt><dd>Martin &amp; Associates</dd></div>
               <div><dt>Education</dt><dd>B.S. in Computer Science, University of Cincinnati, 2023</dd></div>
               <div><dt>Experience</dt><dd>5+ years in software development</dd></div>

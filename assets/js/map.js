@@ -10,10 +10,13 @@
   const citySelect = document.getElementById('map-city');
   const styleSelect = document.getElementById('map-style');
   const tourButton = cover.querySelector('[data-tour]');
+  const nextButton = cover.querySelector('[data-next]');
   const status = cover.querySelector('.map-status');
   const scaleBar = cover.querySelector('.map-scale');
   const penTip = cover.querySelector('.map-pen');
   const title = cover.querySelector('.map-title');
+  const job = cover.querySelector('.map-job');
+  const credit = cover.querySelector('.map-credit');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const darkScheme = window.matchMedia('(prefers-color-scheme: dark)');
 
@@ -41,11 +44,11 @@
       ink: '#24272B',
       plot: true,
       pens: [
-        { layers: ['greens'], color: '#4E8A4A', width: 0.5 },
-        { layers: ['shore', 'waterways'], color: '#2D6DA8', width: 0.6 },
-        { layers: ['buildings'], color: '#A4876C', width: 0.4 },
-        { layers: ['rail'], color: '#B5482F', width: 0.7 },
-        { layers: ['paths', 'service', 'streets', 'major'], color: '#24272B', width: 0.7 }
+        { name: 'Parks', layers: ['greens'], color: '#4E8A4A', width: 0.5 },
+        { name: 'Water', layers: ['shore', 'waterways'], color: '#2D6DA8', width: 0.6 },
+        { name: 'Buildings', layers: ['buildings'], color: '#A4876C', width: 0.4 },
+        { name: 'Railways', layers: ['rail'], color: '#B5482F', width: 0.7 },
+        { name: 'Streets', layers: ['paths', 'service', 'streets', 'major'], color: '#24272B', width: 0.7 }
       ]
     },
     // Engraved and scored into SVGmap's laser materials. The colors multiply
@@ -1076,6 +1079,7 @@
 
     composite(now, complete);
     if (fade) busy = true;
+    updateJob(now);
     updateScale();
     if (busy) redraw();
   }
@@ -1470,6 +1474,34 @@
     build = null;
   }
 
+  /* What the machine is doing during an entrance, like the display on one */
+
+  function updateJob(now) {
+    if (!job) return;
+    let text = '';
+    let done = 0;
+    let color = '';
+    if (plot && plot.index < plot.strokes.length) {
+      const pens = STYLES[state.styleId].pens;
+      const p = plot.strokes[plot.index].pen;
+      text = 'Pen ' + (pens.indexOf(p) + 1) + ' of ' + pens.length + ': ' + p.name;
+      done = plot.along / plot.total;
+      color = p.color;
+    } else if (build) {
+      text = 'Layer ' + Math.max(1, build.layer) + ' of ' + LAYERS;
+      done = build.layer / LAYERS;
+    } else if (fade && fade.engrave && fade.start !== null && !reducedMotion.matches) {
+      done = Math.min(1, (now - fade.start) / fade.duration);
+      text = 'Engraving ' + Math.floor(done * 100) + '%';
+    }
+    job.hidden = !text;
+    if (!text) return;
+    job.querySelector('.text').textContent = text;
+    job.querySelector('.pen').hidden = !color;
+    job.querySelector('.pen').style.backgroundColor = color;
+    job.querySelector('.progress span').style.transform = 'scaleX(' + Math.max(0, done).toFixed(3) + ')';
+  }
+
   /* Scale bar, metric over imperial */
 
   let lastScaleText = '';
@@ -1515,9 +1547,25 @@
     if (!title || !state.map) return;
     const style = STYLES[state.styleId];
     title.querySelector('.name').textContent = state.map.name;
+    const option = citySelect.querySelector('option[value="' + state.map.id + '"]');
+    title.querySelector('.region').textContent = (option && option.dataset.region) || '';
     title.style.setProperty('--ink', style.ink || style.roads);
     title.style.setProperty('--paper', style.paper);
     showCoords(null);
+  }
+
+  // Names the style shown and links to the project it comes from.
+  function updateCredit() {
+    if (!credit) return;
+    const model = STYLES[state.styleId].model;
+    const link = credit.querySelector('a');
+    const option = styleSelect.querySelector('option[value="' + state.styleId + '"]');
+    link.href = new URL(model ? 'projects/citymodel.html' : 'projects/svgmap.html', root).href;
+    link.textContent = model ? 'City Model' : 'SVGmap';
+    // The link stays in place, so it keeps focus when the tour changes the style.
+    while (credit.lastChild !== link) credit.lastChild.remove();
+    while (credit.firstChild !== link) credit.firstChild.remove();
+    link.before((model ? '3D print' : option.textContent) + ' style from ');
   }
 
   // The center of the city, or the point under the pointer.
@@ -1842,6 +1890,7 @@
     state.styleId = id;
     if (!state.map) return;
     updateTitle();
+    updateCredit();
     reveal(false);
   }
 
@@ -1870,6 +1919,7 @@
       clearTiles();
       canvas.setAttribute('aria-label', 'Map of ' + map.about);
       updateTitle();
+      updateCredit();
       if (state.width) resetView();
       if (first) {
         cover.classList.add('map-ready');
@@ -2052,6 +2102,9 @@
       nextPlate();
     });
   }
+
+  // Skips ahead whether the tour is playing or paused, and leaves it that way.
+  if (nextButton) nextButton.addEventListener('click', nextPlate);
 
   // Only keyboard focus. A clicked button keeps focus after the pointer leaves.
   cover.addEventListener('focusin', function (event) {
